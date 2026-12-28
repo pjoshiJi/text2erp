@@ -35,7 +35,7 @@ across sales, inventory, approvals, purchasing, and accounting.
 > [!NOTE]
 > **🎙️ New Feature: Voice-to-Rule**
 >
-> Tap the glowing **Siri-style orb** marked **NEW · Voice** and just say your business rule out loud. A live, mic-reactive fluid waveform follows your voice while the words stream in as a transcript, and the rule is then compiled automatically into an animated workflow graph. No microphone, or presenting on stage? Click **Try Demo Voice** and a sample rule plays out word by word, then compiles itself. Works with zero API keys.
+> Tap the glowing **animated fluid voice orb** marked **NEW · Voice** and just say your business rule out loud. A live, mic-reactive fluid waveform follows your voice while the words stream in as a transcript, and the rule is then compiled automatically into an animated workflow graph. No microphone, or presenting on stage? Click **Try Demo Voice** and a sample rule plays out word by word, then compiles itself. Works with zero API keys.
 
 ---
 
@@ -65,7 +65,7 @@ Small businesses change how they work all the time. A new customer needs a credi
 | **Working across departments** | Connect separate modules with custom scripts | One rule updates sales, stock, approvals, and purchases together |
 | **Explaining what happened** | Dig through technical logs | Read a plain-English activity log |
 | **Connecting AI agents** | Build a custom integration | Copy the MCP configuration and connect |
-| **Speaking a rule** *(New: Voice-to-Rule)* | Dictate changes to a developer who types them in later | Tap the Siri-style orb, speak the rule, and watch it compile into a workflow graph, or use one-click Demo Voice |
+| **Speaking a rule** *(New: Voice-to-Rule)* | Dictate changes to a developer who types them in later | Tap the animated fluid voice orb, speak the rule, and watch it compile into a workflow graph, or use one-click Demo Voice |
 
 ## Try it in five steps
 
