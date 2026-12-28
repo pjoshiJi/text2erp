@@ -32,6 +32,13 @@ across sales, inventory, approvals, purchasing, and accounting.
 
 ---
 
+> [!NOTE]
+> **🎙️ New Feature: Voice-to-Rule**
+>
+> Tap the glowing **Siri-style orb** marked **NEW · Voice** and just say your business rule out loud. A live, mic-reactive fluid waveform follows your voice while the words stream in as a transcript, and the rule is then compiled automatically into an animated workflow graph. No microphone, or presenting on stage? Click **Try Demo Voice** and a sample rule plays out word by word, then compiles itself. Works with zero API keys.
+
+---
+
 ## Launch Intro Video
 
 See how Text2ERP turns a plain-English sentence into a working business workflow, from the first preview to connecting an AI agent.
@@ -58,11 +65,12 @@ Small businesses change how they work all the time. A new customer needs a credi
 | **Working across departments** | Connect separate modules with custom scripts | One rule updates sales, stock, approvals, and purchases together |
 | **Explaining what happened** | Dig through technical logs | Read a plain-English activity log |
 | **Connecting AI agents** | Build a custom integration | Copy the MCP configuration and connect |
+| **Speaking a rule** *(New: Voice-to-Rule)* | Dictate changes to a developer who types them in later | Tap the Siri-style orb, speak the rule, and watch it compile into a workflow graph, or use one-click Demo Voice |
 
 ## Try it in five steps
 
 1. Open the **[Live Demo](https://pjoshiji.github.io/text2erp/)**. The app starts with sample customers, products, orders, and rules.
-2. Type a rule, or click one of the examples, then click **Build the flow**.
+2. Type a rule, click one of the examples, or tap the **NEW · Voice** orb and speak it (or use **Try Demo Voice**), then click **Build the flow**.
 3. Click **Dry-Run** to preview the impact.
 4. Click **Turn on**, or click **Test with a matching order** to enable the rule and send a matching order through it.
 5. Approve or reject held orders under **Sign-off**. Use **Reset Demo Data** whenever you want to start fresh.

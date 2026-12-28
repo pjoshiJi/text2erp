@@ -38,6 +38,7 @@ import { AnimatedNumber } from "./AnimatedNumber";
 import { ByokModal } from "./ByokModal";
 import { McpModal } from "./McpModal";
 import { Tour } from "./Tour";
+import { VoiceToRule } from "./VoiceToRule";
 import { WorkflowCanvas } from "./WorkflowCanvas";
 
 type Tab = "studio" | "sales" | "stock" | "approvals" | "purchases" | "activity";
@@ -421,29 +422,16 @@ function Studio(props: {
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-4">
         <section className="rounded-2xl border border-line bg-white p-4 shadow-[0_10px_30px_rgba(24,24,27,0.04)]">
-          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Type any business rule</h1>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Type or speak any business rule</h1>
           <p className="mt-1 text-sm text-muted">When this happens → Check this → Do this automatically.</p>
-          <form
-            className="mt-4 flex flex-col gap-2 sm:flex-row"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void props.compile();
-            }}
-          >
-            <input
-              value={props.text}
-              onChange={(event) => props.setText(event.target.value)}
-              placeholder="If a sales order is over ₹5L from a new customer, hold it for Finance approval…"
-              className="h-12 flex-1 rounded-xl border border-line bg-paper px-3 text-sm outline-none focus:border-ink"
+          <div className="mt-4">
+            <VoiceToRule
+              text={props.text}
+              setText={props.setText}
+              onCompile={props.compile}
+              busy={props.busy}
             />
-            <button
-              type="submit"
-              disabled={props.busy === "compile"}
-              className="h-12 rounded-xl bg-accent px-5 text-sm font-medium text-white disabled:opacity-60"
-            >
-              {props.busy === "compile" ? "Reading…" : "Build the flow"}
-            </button>
-          </form>
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {EXAMPLE_RULES.map((example) => (
               <button

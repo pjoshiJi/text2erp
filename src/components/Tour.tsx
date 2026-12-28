@@ -5,8 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const STEPS = [
   {
-    title: "Type any business rule",
-    body: "Write it the way you would say it out loud. The studio turns that sentence into a live flow.",
+    title: "Type or speak any business rule",
+    body: "Write it, or tap the mic and say it out loud. The studio turns that sentence into a live flow.",
   },
   {
     title: "See the flow",

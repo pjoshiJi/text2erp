@@ -77,6 +77,46 @@ textarea {
   fill: #18181b;
 }
 
+.rule-bar-shell.is-listening {
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 2px rgba(217, 72, 30, 0.28),
+    0 0 28px rgba(217, 72, 30, 0.16),
+    0 0 42px rgba(15, 118, 110, 0.1);
+  animation: rule-bar-halo 2.4s ease-in-out infinite;
+}
+
+.voice-new-pill {
+  font-size: 11px;
+  line-height: 1;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+    0 4px 10px rgba(217, 72, 30, 0.22);
+}
+
+.voice-listen-panel {
+  background:
+    radial-gradient(120% 80% at 12% 20%, rgba(217, 72, 30, 0.08), transparent 46%),
+    radial-gradient(90% 70% at 88% 80%, rgba(15, 118, 110, 0.08), transparent 42%),
+    var(--paper);
+}
+
+@keyframes rule-bar-halo {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(217, 72, 30, 0.22),
+      0 0 22px rgba(217, 72, 30, 0.12),
+      0 0 34px rgba(251, 113, 133, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(217, 72, 30, 0.38),
+      0 0 34px rgba(245, 158, 11, 0.16),
+      0 0 48px rgba(15, 118, 110, 0.14);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -85,5 +125,12 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .rule-bar-shell.is-listening {
+    animation: none;
+    box-shadow:
+      0 0 0 2px rgba(217, 72, 30, 0.34),
+      0 0 18px rgba(15, 118, 110, 0.16);
   }
 }
