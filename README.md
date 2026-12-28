@@ -33,9 +33,7 @@ across sales, inventory, approvals, purchasing, and accounting.
 ---
 
 > [!NOTE]
-> **🎙️ New Feature: Voice-to-Rule**
->
-> Tap the glowing **animated fluid voice orb** marked **NEW · Voice** and just say your business rule out loud. A live, mic-reactive fluid waveform follows your voice while the words stream in as a transcript, and the rule is then compiled automatically into an animated workflow graph. No microphone, or presenting on stage? Click **Try Demo Voice** and a sample rule plays out word by word, then compiles itself. Works with zero API keys.
+> **New: Voice-to-Rule** — You can now speak business rules with your mic (or try **Demo Voice**) to build workflows hands-free.
 
 ---
 
