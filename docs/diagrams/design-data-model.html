@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP data model and design · Text2ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper-2: #FFFFFF;
+      --color-link: #0F766E;
+      --color-paper:   #F7F5F0;   /* white-smoke */
+      --color-ink:     #18181B;   /* jet-black */
+      --color-muted:   #52525B;   /* blue-slate */
+      --color-accent:  #D9481E;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Text2ERP · Data model</p>
+    <h1>ERP data model and design</h1>
+
+    <!-- Replace design-data-model with a unique slug for this diagram before export. -->
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="design-data-model-title design-data-model-desc">
+        <title id="design-data-model-title">ERP data model and design</title>
+        <desc id="design-data-model-desc">Seven connected ERP entities link customers, products, sales orders, approvals, purchases, workflow rules, and execution logs.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#52525B"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#D9481E"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0F766E"/></marker>
+
+          <!-- OPTIONAL: dot-pattern background. Uncomment the <pattern> and the second <rect> below if you want the dotted paper look. -->
+          <!--
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          -->
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F7F5F0"/>
+<text x="40" y="36" fill="#52525B" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="start" letter-spacing="0.14em">TEXT2ERP · DATA MODEL</text>
+<text x="40" y="72" fill="#18181B" font-size="28" font-family="'Instrument Serif', serif" font-weight="400" text-anchor="start">ERP data model and design</text>
+<line x1="280" y1="180" x2="360" y2="180" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<line x1="600" y1="180" x2="680" y2="180" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<line x1="800" y1="256" x2="800" y2="304" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<path d="M 440,256 L 440,272 Q 440,280 432,280 L 168,280 Q 160,280 160,288 L 160,304" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<line x1="520" y1="256" x2="520" y2="304" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<line x1="280" y1="376" x2="360" y2="376" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<line x1="600" y1="376" x2="680" y2="376" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<line x1="480" y1="452" x2="480" y2="500" fill="none" stroke="#52525B" stroke-width="1.2"/>
+<rect x="286" y="158" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="296.0" y="168" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="334" y="158" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="344.0" y="168" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="297" y="188" width="46" height="14" rx="2" fill="#F7F5F0"/>
+<text x="320.0" y="198" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">PLACES</text>
+<rect x="606" y="158" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="616.0" y="168" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="654" y="158" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="664.0" y="168" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="620" y="188" width="40" height="14" rx="2" fill="#F7F5F0"/>
+<text x="640.0" y="198" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">ITEMS</text>
+<rect x="808" y="265" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="818.0" y="275.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="808" y="285" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="818.0" y="295.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="734" y="273" width="58" height="14" rx="2" fill="#F7F5F0"/>
+<text x="763.0" y="283.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">RESTOCKS</text>
+<rect x="448" y="261" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="458.0" y="271.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="168" y="285" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="178.0" y="295.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="271" y="258" width="58" height="14" rx="2" fill="#F7F5F0"/>
+<text x="300.0" y="268" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">REQUESTS</text>
+<rect x="528" y="261" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="538.0" y="271.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="528" y="285" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="538.0" y="295.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="460" y="273" width="52" height="14" rx="2" fill="#F7F5F0"/>
+<text x="486.0" y="283.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">MATCHES</text>
+<rect x="286" y="354" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="296.0" y="364" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="334" y="354" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="344.0" y="364" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="294" y="384" width="52" height="14" rx="2" fill="#F7F5F0"/>
+<text x="320.0" y="394" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">CREATES</text>
+<rect x="606" y="354" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="616.0" y="364" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="654" y="354" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="664.0" y="364" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="617" y="384" width="46" height="14" rx="2" fill="#F7F5F0"/>
+<text x="640.0" y="394" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">DRAFTS</text>
+<rect x="488" y="461" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="498.0" y="471.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">1</text>
+<rect x="488" y="481" width="20" height="14" rx="2" fill="#F7F5F0"/>
+<text x="498.0" y="491.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">N</text>
+<rect x="420" y="469" width="52" height="14" rx="2" fill="#F7F5F0"/>
+<text x="446.0" y="479.0" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="middle" letter-spacing="0.06em">RECORDS</text>
+<rect x="40" y="108" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="40" y="108" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+<line x1="40" y1="144" x2="280" y2="144" stroke="rgba(24,24,27,0.16)"/>
+<text x="52" y="131" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">Customer</text>
+<text x="268" y="130" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="52" y="164" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id</text>
+<text x="52" y="184" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">name · isNew · region</text>
+<text x="52" y="204" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">creditLimit</text>
+<text x="52" y="224" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">overdueBalance</text>
+<rect x="360" y="108" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="360" y="108" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#D9481E" stroke-width="1.4"/>
+<path d="M 366,109 H 594 Q 599,109 599,114 V 144 H 361 V 114 Q 361,109 366,109 Z" fill="rgba(217,72,30,0.08)"/>
+<line x1="360" y1="144" x2="600" y2="144" stroke="rgba(24,24,27,0.16)"/>
+<text x="372" y="131" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">SalesOrder</text>
+<text x="588" y="130" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="372" y="164" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id · number</text>
+<text x="372" y="184" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">→ customerId</text>
+<text x="372" y="204" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">lines[] → productId, qty</text>
+<text x="372" y="224" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">total · discountPct · status</text>
+<rect x="680" y="108" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="680" y="108" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+<line x1="680" y1="144" x2="920" y2="144" stroke="rgba(24,24,27,0.16)"/>
+<text x="692" y="131" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">Product</text>
+<text x="908" y="130" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="692" y="164" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id · sku</text>
+<text x="692" y="184" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">name · category</text>
+<text x="692" y="204" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">unitPrice · costPrice</text>
+<text x="692" y="224" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">stockOnHand · stockReserved</text>
+<rect x="40" y="304" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="40" y="304" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+<line x1="40" y1="340" x2="280" y2="340" stroke="rgba(24,24,27,0.16)"/>
+<text x="52" y="327" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ApprovalRequest</text>
+<text x="268" y="326" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="52" y="360" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id</text>
+<text x="52" y="380" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">→ orderId</text>
+<text x="52" y="400" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">department</text>
+<text x="52" y="420" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">status</text>
+<rect x="360" y="304" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="360" y="304" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#D9481E" stroke-width="1.4"/>
+<path d="M 366,305 H 594 Q 599,305 599,310 V 340 H 361 V 310 Q 361,305 366,305 Z" fill="rgba(217,72,30,0.08)"/>
+<line x1="360" y1="340" x2="600" y2="340" stroke="rgba(24,24,27,0.16)"/>
+<text x="372" y="327" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">WorkflowRule</text>
+<text x="588" y="326" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="372" y="360" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id · name</text>
+<text x="372" y="380" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">naturalLanguage · enabled</text>
+<text x="372" y="400" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">trigger</text>
+<text x="372" y="420" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">conditions[] · actions[]</text>
+<rect x="680" y="304" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="680" y="304" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+<line x1="680" y1="340" x2="920" y2="340" stroke="rgba(24,24,27,0.16)"/>
+<text x="692" y="327" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">PurchaseOrder</text>
+<text x="908" y="326" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="692" y="360" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id</text>
+<text x="692" y="380" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">→ productId</text>
+<text x="692" y="400" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">vendor · quantity</text>
+<text x="692" y="420" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">status</text>
+<rect x="360" y="500" width="240" height="148" rx="6" fill="#F7F5F0"/>
+<rect x="360" y="500" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+<line x1="360" y1="536" x2="600" y2="536" stroke="rgba(24,24,27,0.16)"/>
+<text x="372" y="523" fill="#18181B" font-size="14" font-family="'Geist', sans-serif" font-weight="600" text-anchor="start">ExecutionLog</text>
+<text x="588" y="522" fill="#52525B" font-size="8" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="end" letter-spacing="0.08em">ENTITY</text>
+<text x="372" y="556" fill="#18181B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># id</text>
+<text x="372" y="576" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">→ ruleId · → orderId</text>
+<text x="372" y="596" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">sentence</text>
+<text x="372" y="616" fill="#52525B" font-size="12" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start">modules[]</text>
+<text x="40" y="524" fill="#18181B" font-size="28" font-family="'Instrument Serif', serif" font-weight="400" text-anchor="start">One shared state</text>
+<text x="40" y="552" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">Every live event commits its</text>
+<text x="40" y="572" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">changes together in a single</text>
+<text x="40" y="592" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">transaction. A dry run reads</text>
+<text x="40" y="612" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">the same records and writes</text>
+<text x="40" y="632" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">nothing.</text>
+<text x="680" y="524" fill="#18181B" font-size="28" font-family="'Instrument Serif', serif" font-weight="400" text-anchor="start">Plain words on top</text>
+<text x="680" y="552" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">The interface uses everyday</text>
+<text x="680" y="572" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">language for each record.</text>
+<text x="680" y="592" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">Compiled JSON stays in the</text>
+<text x="680" y="612" fill="#52525B" font-size="12" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">Developer JSON panel.</text>
+<line x1="40" y1="668" x2="920" y2="668" stroke="rgba(24,24,27,0.12)" stroke-width="0.8"/>
+<text x="40" y="695" fill="#52525B" font-size="9" font-family="'Geist Mono', monospace" font-weight="500" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+<rect x="116" y="684" width="16" height="12" rx="2" fill="rgba(217,72,30,0.08)" stroke="#D9481E"/>
+<text x="140" y="694" fill="#52525B" font-size="11" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">Central entity</text>
+<rect x="254.8" y="684" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#18181B"/>
+<text x="278.8" y="694" fill="#52525B" font-size="11" font-family="'Geist', sans-serif" font-weight="400" text-anchor="start">Related entity</text>
+<text x="480" y="694" fill="#52525B" font-size="11" font-family="'Geist Mono', monospace" font-weight="400" text-anchor="start"># primary key     → reference     1 / N cardinality</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

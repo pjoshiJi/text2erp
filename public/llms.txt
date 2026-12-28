@@ -1,0 +1,25 @@
+# Text2ERP
+
+Text2ERP is a mini ERP with a plain-English workflow studio. Managers type a business rule, see it as a visual flow, dry-run it on sample company records, and turn it on across Sales, Inventory, and Approvals.
+
+## What you can do
+- Compile a rule: POST /api/compile { "text": "If a sales order is over ₹5L from a new customer, hold it for Finance approval and reserve stock for 48 hours" }
+- Read live records: GET /api/state
+- Save a rule: POST /api/rules
+- Dry-run a rule: POST /api/dry-run
+- Create an order: POST /api/orders
+- Fire a matching order: POST /api/magic-order
+- Approve or reject: POST /api/approvals/{id} { "decision": "approve" | "reject" }
+- Reset sample data: POST /api/reset
+
+## Connect an AI agent (MCP)
+- Node server endpoint: POST /api/mcp (JSON-RPC 2.0)
+- Info: GET /api/mcp
+- Tools: list_workflow_rules, create_rule_from_text, simulate_sales_order, get_inventory_status, list_pending_approvals, decide_approval, get_execution_log
+- OpenAPI on the Node server: GET /api/openapi.json
+- OpenAPI on GitHub Pages: GET /openapi.json
+
+## Notes
+- Records are sample company data for demonstration.
+- The compiler never uses eval. Plain English is turned into a validated workflow schema.
+- The default compiler needs no API key. An optional visitor key can be stored only in the browser.
